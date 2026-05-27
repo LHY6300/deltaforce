@@ -1,0 +1,238 @@
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>付款方式 - 三角洲代练</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        :root {
+            --blue: #0099ff;
+            --dark: #111827;
+            --light: #1f2937;
+            --red: #ff3333;
+            --gold: #f59e0b;
+            --wechat-green: #07c160;
+            --alipay-blue: #1677ff;
+        }
+
+        body {
+            background: #0f172a;
+            color: #fff;
+        }
+
+        /* 导航栏 */
+        header {
+            background: rgba(15, 23, 42, 0.9);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            border-bottom: 1px solid #333;
+        }
+
+        .nav {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 20px;
+            gap:10px;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: var(--blue);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap:25px;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .nav-menu a:hover {
+            color: var(--blue);
+        }
+
+        /* 语言下拉 */
+        .lang-select {
+            padding: 6px 10px;
+            background: #1f2937;
+            color: #fff;
+            border: 1px solid #444;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* 支付区块 */
+        .pay-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                        url('assets/img/4.jpg') center/cover no-repeat;
+            padding: 50px 20px;
+        }
+
+        .pay-container {
+            max-width: 600px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .pay-card {
+            background: rgba(31, 41, 55, 0.9);
+            border-radius: 16px;
+            padding: 30px 20px;
+            text-align: center;
+            border: 1px solid #444;
+        }
+
+        .pay-card h2 {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .wechat-title {
+            color: var(--wechat-green);
+        }
+
+        .alipay-title {
+            color: var(--alipay-blue);
+        }
+
+        .qr-code {
+            width: 100%;
+            max-width: 220px;
+            border-radius: 12px;
+            display: block;
+            margin: 0 auto;
+            border: 1px solid #333;
+        }
+
+        .tip {
+            margin-top: 15px;
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        /* 多语言控制 */
+        [data-lang] {
+            display: none;
+        }
+        [data-lang].active {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 导航栏 -->
+<header>
+    <div class="nav">
+        <div class="logo">三角洲代练</div>
+        <div class="nav-menu">
+            <a href="index.html" data-lang="zh">首页</a>
+            <a href="index.html" data-lang="en">Home</a>
+            <a href="index.html" data-lang="jp">ホーム</a>
+
+            <a href="index.html#adv" data-lang="zh">服务优势</a>
+            <a href="index.html#adv" data-lang="en">Advantages</a>
+            <a href="index.html#adv" data-lang="jp">サービス強み</a>
+
+            <a href="index.html#pkg" data-lang="zh">代练套餐</a>
+            <a href="index.html#pkg" data-lang="en">Boost Packages</a>
+            <a href="index.html#pkg" data-lang="jp">ブーストパック</a>
+
+            <a href="contact.html" data-lang="zh">联系客服</a>
+            <a href="contact.html" data-lang="en">Support</a>
+            <a href="contact.html" data-lang="jp">サポート</a>
+
+            <a href="#" data-lang="zh">付款方式</a>
+            <a href="#" data-lang="en">Payment</a>
+            <a href="#" data-lang="jp">お支払い</a>
+
+            <!-- 语言切换 -->
+            <select class="lang-select" id="langSwitch">
+                <option value="zh">中文</option>
+                <option value="en">English</option>
+                <option value="jp">日本語</option>
+            </select>
+        </div>
+    </div>
+</header>
+
+<!-- 支付二维码区块 -->
+<section class="pay-section">
+    <div class="pay-container">
+        <!-- 微信 -->
+        <div class="pay-card">
+            <h2 class="wechat-title" data-lang="zh">💬 微信收款</h2>
+            <h2 class="wechat-title" data-lang="en">💬 WeChat Pay</h2>
+            <h2 class="wechat-title" data-lang="jp">💬 WeChat支払い</h2>
+            
+            <img src="assets/img/wechat.jpg" alt="WeChat" class="qr-code">
+            
+            <p class="tip" data-lang="zh">微信扫码付款</p>
+            <p class="tip" data-lang="en">Scan WeChat to Pay</p>
+            <p class="tip" data-lang="jp">WeChatでスキャンして支払う</p>
+        </div>
+
+        <!-- 支付宝 -->
+        <div class="pay-card">
+            <h2 class="alipay-title" data-lang="zh">💳 支付宝收款</h2>
+            <h2 class="alipay-title" data-lang="en">💳 Alipay</h2>
+            <h2 class="alipay-title" data-lang="jp">💳 Alipay支払い</h2>
+            
+            <img src="assets/img/alipay.jpg" alt="Alipay" class="qr-code">
+            
+            <p class="tip" data-lang="zh">支付宝扫码付款</p>
+            <p class="tip" data-lang="en">Scan Alipay to Pay</p>
+            <p class="tip" data-lang="jp">Alipayでスキャンして支払う</p>
+        </div>
+    </div>
+</section>
+
+<script>
+    // 语言切换功能
+    const langSwitch = document.getElementById('langSwitch');
+    const allLang = document.querySelectorAll('[data-lang]');
+
+    function setLang(lang) {
+        allLang.forEach(el => {
+            el.classList.remove('active');
+            if (el.getAttribute('data-lang') === lang) {
+                el.classList.add('active');
+            }
+        });
+        document.documentElement.lang = lang;
+    }
+
+    langSwitch.addEventListener('change', () => {
+        setLang(langSwitch.value);
+    });
+
+    // 默认中文
+    setLang('zh');
+    langSwitch.value = 'zh';
+</script>
+
+</body>
+</html>

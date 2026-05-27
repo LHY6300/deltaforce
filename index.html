@@ -1,0 +1,616 @@
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三角洲行动 - 专业代练平台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        :root {
+            --blue: #0099ff;
+            --dark: #111827;
+            --light: #1f2937;
+            --red: #ff3333;
+            --gold: #f59e0b;
+        }
+
+        body {
+            color: #fff;
+            background-color: #0f172a;
+        }
+
+        /* 导航栏 */
+        header {
+            background: rgba(15, 23, 42, 0.9);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            border-bottom: 1px solid #333;
+        }
+
+        .nav {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 20px;
+            gap:10px;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: var(--blue);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .nav-menu a:hover {
+            color: var(--blue);
+        }
+
+        /* 语言下拉菜单 */
+        .lang-select {
+            padding: 6px 10px;
+            background: #1f2937;
+            color: #fff;
+            border: 1px solid #444;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* 首页Banner */
+        .banner {
+            height: 550px;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)),
+                        url('assets/img/1.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .banner-text h1 {
+            font-size: 75px;
+            margin-bottom: 15px;
+            color: #00ffff;
+        }
+
+        .banner-text p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            color: #ff0000;
+        }
+
+        .btn {
+            padding: 14px 36px;
+            background: var(--blue);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 18px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: #0077cc;
+        }
+
+        .btn-red {
+            background: var(--red);
+            margin-left: 10px;
+        }
+
+        .btn-red:hover {
+            background: #cc0000;
+        }
+
+        /* 通用区块 */
+        .section {
+            max-width: 1200px;
+            margin: 70px auto;
+            padding: 0 20px;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+            color: var(--blue);
+        }
+
+        /* 服务优势 */
+        #adv {
+            padding: 80px 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                        url('assets/img/2.jpg') center/cover no-repeat;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .advantage {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .item {
+            background: rgba(31, 41, 55, 0.85);
+            padding: 35px 20px;
+            border-radius: 10px;
+            border: 1px solid #444;
+            transition: 0.3s;
+        }
+
+        .item:hover {
+            transform: translateY(-5px);
+            border-color: var(--blue);
+        }
+
+        .item h3 {
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+
+        /* 代练套餐 */
+        #pkg {
+            padding: 80px 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)),
+                        url('assets/img/3.jpg') center/cover no-repeat;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .package {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: rgba(31, 41, 55, 0.9);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #444;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: scale(1.03);
+            border-color: var(--blue);
+        }
+
+        .card-top {
+            background: var(--blue);
+            padding: 18px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .card-body li {
+            list-style: none;
+            padding: 10px 0;
+            border-bottom: 1px dashed #444;
+        }
+
+        .price {
+            text-align: center;
+            font-size: 28px;
+            color: var(--red);
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        .card-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--red);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        /* 联系客服 */
+        .contact {
+            padding: 80px 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                        url('assets/img/4.jpg') center/cover no-repeat;
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+        }
+
+        .contact-text {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .qq {
+            font-size: 28px;
+            color: var(--gold);
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        /* 底部 */
+        footer {
+            background: #000;
+            text-align: center;
+            padding: 30px;
+            color: #888;
+        }
+
+        /* 支付弹出卡片 */
+        .pay-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+        .pay-card {
+            background: #1f2937;
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid #444;
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+        }
+        .pay-close {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            font-size: 22px;
+            color: #fff;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        .pay-title {
+            font-size: 22px;
+            color: var(--blue);
+            margin-bottom: 20px;
+        }
+        .qr-box {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+        .qr-item img {
+            width: 150px;
+            height: 150px;
+            border-radius: 8px;
+        }
+        .qr-item p {
+            font-size: 14px;
+            margin-top: 6px;
+            color: #ccc;
+        }
+
+        /* 多语言支持 */
+        [data-lang] {
+            display: none;
+        }
+        [data-lang].active {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 支付弹出窗口 -->
+<div class="pay-modal" id="payModal">
+    <div class="pay-card">
+        <button class="pay-close" onclick="closePay()">×</button>
+        <h3 class="pay-title" data-lang="zh">扫码付款</h3>
+        <h3 class="pay-title" data-lang="en">Scan to Pay</h3>
+        <h3 class="pay-title" data-lang="jp">スキャンして支払い</h3>
+        <div class="qr-box">
+            <div class="qr-item">
+                <img src="assets/img/wechat.jpg" alt="WeChat">
+                <p data-lang="zh">微信</p>
+                <p data-lang="en">WeChat</p>
+                <p data-lang="jp">WeChat</p>
+            </div>
+            <div class="qr-item">
+                <img src="assets/img/alipay.jpg" alt="Alipay">
+                <p data-lang="zh">支付宝</p>
+                <p data-lang="en">Alipay</p>
+                <p data-lang="jp">Alipay</p>
+            </div>
+        </div>
+        <p style="color:#aaa; font-size:14px;" data-lang="zh">付款后联系客服QQ：3050496356</p>
+        <p style="color:#aaa; font-size:14px;" data-lang="en">Contact QQ after payment: 3050496356</p>
+        <p style="color:#aaa; font-size:14px;" data-lang="jp">お支払い後、QQまでご連絡ください：3050496356</p>
+    </div>
+</div>
+
+<!-- 导航 -->
+<header>
+    <div class="nav">
+        <div class="logo">三角洲代练</div>
+        <div class="nav-menu">
+            <a href="#home" data-lang="zh">首页</a>
+            <a href="#home" data-lang="en">Home</a>
+            <a href="#home" data-lang="jp">ホーム</a>
+
+            <a href="#adv" data-lang="zh">服务优势</a>
+            <a href="#adv" data-lang="en">Advantages</a>
+            <a href="#adv" data-lang="jp">サービス強み</a>
+
+            <a href="#pkg" data-lang="zh">代练套餐</a>
+            <a href="#pkg" data-lang="en">Boost Packages</a>
+            <a href="#pkg" data-lang="jp">ブーストパック</a>
+
+            <a href="#contact" data-lang="zh">联系客服</a>
+            <a href="#contact" data-lang="en">Support</a>
+            <a href="#contact" data-lang="jp">サポート</a>
+
+            <!-- 语言切换下拉菜单 -->
+            <select class="lang-select" id="langSwitch">
+                <option value="zh">中文</option>
+                <option value="en">English</option>
+                <option value="jp">日本語</option>
+            </select>
+        </div>
+    </div>
+</header>
+
+<!-- 首页横幅 -->
+<section class="banner" id="home">
+    <div class="banner-text">
+        <h1 data-lang="zh">三角洲行动 专业代练</h1>
+        <h1 data-lang="en">Delta Force Professional Boost</h1>
+        <h1 data-lang="jp">デルタフォース プロ代行</h1>
+
+        <p data-lang="zh">安全纯手工 | 快速打金 | 战场保镖 | 赛季通行证</p>
+        <p data-lang="en">Safe Manual | Fast Farm | Carry | Battle Pass</p>
+        <p data-lang="jp">安全な手動 | 迅速な資金集め | キャリー | シーズンパス</p>
+
+        <a href="#pkg" class="btn" data-lang="zh">查看套餐</a>
+        <a href="#pkg" class="btn" data-lang="en">View Packages</a>
+        <a href="#pkg" class="btn" data-lang="jp">パックを見る</a>
+
+        <a href="#contact" class="btn btn-red" data-lang="zh">立即下单</a>
+        <a href="#contact" class="btn btn-red" data-lang="en">Order Now</a>
+        <a href="#contact" class="btn btn-red" data-lang="jp">今すぐ注文</a>
+    </div>
+</section>
+
+<!-- 服务优势 -->
+<section id="adv">
+    <div class="section">
+        <h2 class="title" data-lang="zh">我们的优势</h2>
+        <h2 class="title" data-lang="en">Our Advantages</h2>
+        <h2 class="title" data-lang="jp">私たちの強み</h2>
+
+        <div class="advantage">
+            <div class="item">
+                <h3 data-lang="zh">纯手工操作</h3>
+                <h3 data-lang="en">Manual Play</h3>
+                <h3 data-lang="jp">手動操作</h3>
+                <p data-lang="zh">无外挂 无脚本 100%人工手打</p>
+                <p data-lang="en">No Hack 100% Manual</p>
+                <p data-lang="jp">チート不使用 100%手動</p>
+            </div>
+            <div class="item">
+                <h3 data-lang="zh">极速完成</h3>
+                <h3 data-lang="en">Fast Finish</h3>
+                <h3 data-lang="jp">迅速な完了</h3>
+                <p data-lang="zh">下单即开打 高效不拖延</p>
+                <p data-lang="en">Start Immediately</p>
+                <p data-lang="jp">即時対応</p>
+            </div>
+            <div class="item">
+                <h3 data-lang="zh">安全可靠</h3>
+                <h3 data-lang="en">Safe & Reliable</h3>
+                <h3 data-lang="jp">安全・信頼</h3>
+                <p data-lang="zh">多年老店 零封号 百分百安全</p>
+                <p data-lang="en">No Ban 100% Safe</p>
+                <p data-lang="jp">アカウント停止なし</p>
+            </div>
+            <div class="item">
+                <h3 data-lang="zh">价格实惠</h3>
+                <h3 data-lang="en">Best Price</h3>
+                <h3 data-lang="jp">お得な価格</h3>
+                <p data-lang="zh">全网低价 透明收费 无隐形消费</p>
+                <p data-lang="en">Lowest Price Transparent</p>
+                <p data-lang="jp">追加料金なし</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 代练套餐 -->
+<section id="pkg">
+    <div class="section">
+        <h2 class="title" data-lang="zh">热门代练套餐</h2>
+        <h2 class="title" data-lang="en">Popular Boost Packages</h2>
+        <h2 class="title" data-lang="jp">人気ブーストパック</h2>
+
+        <div class="package">
+            <div class="card">
+                <div class="card-top" data-lang="zh">高效获取曼德尔砖</div>
+                <div class="card-top" data-lang="en">Mandall Farm</div>
+                <div class="card-top" data-lang="jp">マンダル砖 効率的</div>
+                <div class="card-body">
+                    <li data-lang="zh">纯绿打手</li>
+                    <li data-lang="en">Safe Player</li>
+                    <li data-lang="jp">安全なプレイヤー</li>
+                    <li data-lang="zh">追缴包赔</li>
+                    <li data-lang="en">Refund Guarantee</li>
+                    <li data-lang="jp">返金保証</li>
+                    <li data-lang="zh">完成速度快</li>
+                    <li data-lang="en">Fast Completion</li>
+                    <li data-lang="jp">迅速な完了</li>
+                    <div class="price">¥30</div>
+                    <button class="card-btn" onclick="openPay()" data-lang="zh">立即下单</button>
+                    <button class="card-btn" onclick="openPay()" data-lang="en">Order Now</button>
+                    <button class="card-btn" onclick="openPay()" data-lang="jp">注文する</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-top" data-lang="zh">赛季3x3</div>
+                <div class="card-top" data-lang="en">Season 3x3</div>
+                <div class="card-top" data-lang="jp">シーズン3x3</div>
+                <div class="card-body">
+                    <li data-lang="zh">一周内全搞定</li>
+                    <li data-lang="en">Done in 1 Week</li>
+                    <li data-lang="jp">1週間以内完了</li>
+                    <li data-lang="zh">绝不动用仓库资源</li>
+                    <li data-lang="en">No Resource Use</li>
+                    <li data-lang="jp">資源を使用しません</li>
+                    <li data-lang="zh">安全高效稳定</li>
+                    <li data-lang="en">Safe & Stable</li>
+                    <li data-lang="jp">安全・安定</li>
+                    <div class="price">¥50</div>
+                    <button class="card-btn" onclick="openPay()" data-lang="zh">立即下单</button>
+                    <button class="card-btn" onclick="openPay()" data-lang="en">Order Now</button>
+                    <button class="card-btn" onclick="openPay()" data-lang="jp">注文する</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-top" data-lang="zh">高手陪玩</div>
+                <div class="card-top" data-lang="en">Pro Carry</div>
+                <div class="card-top" data-lang="jp">プレイヤー同伴</div>
+                <div class="card-body">
+                    <li data-lang="zh">客户需求第一</li>
+                    <li data-lang="en">Customer First</li>
+                    <li data-lang="jp">お客様優先</li>
+                    <li data-lang="zh">技术大神带队</li>
+                    <li data-lang="en">Pro Player Lead</li>
+                    <li data-lang="jp">プロが指導</li>
+                    <li data-lang="zh">炸单送福利</li>
+                    <li data-lang="en">Bonus On Fail</li>
+                    <li data-lang="jp">失敗時特典</li>
+                    <div class="price">¥100</div>
+                    <button class="card-btn" onclick="openPay()" data-lang="zh">立即下单</button>
+                    <button class="card-btn" onclick="openPay()" data-lang="en">Order Now</button>
+                    <button class="card-btn" onclick="openPay()" data-lang="jp">注文する</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-top" data-lang="zh">赛季通行证</div>
+                <div class="card-top" data-lang="en">Battle Pass</div>
+                <div class="card-top" data-lang="jp">シーズンパス</div>
+                <div class="card-body">
+                    <li data-lang="zh">满级代肝</li>
+                    <li data-lang="en">Max Level</li>
+                    <li data-lang="jp">レベルMAX</li>
+                    <li data-lang="zh">任务全清</li>
+                    <li data-lang="en">All Missions</li>
+                    <li data-lang="jp">全ミッション完了</li>
+                    <li data-lang="zh">奖励全拿</li>
+                    <li data-lang="en">All Rewards</li>
+                    <li data-lang="jp">全報酬獲得</li>
+                    <div class="price">¥80</div>
+                    <button class="card-btn" onclick="openPay()" data-lang="zh">立即下单</button>
+                    <button class="card-btn" onclick="openPay()" data-lang="en">Order Now</button>
+                    <button class="card-btn" onclick="openPay()" data-lang="jp">注文する</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 联系客服 -->
+<section class="contact" id="contact">
+    <div class="section">
+        <div class="contact-text" data-lang="zh">📞 24小时在线接单</div>
+        <div class="contact-text" data-lang="en">📞 24/7 Support</div>
+        <div class="contact-text" data-lang="jp">📞 24時間対応</div>
+
+        <div class="qq">QQ：3050496356</div>
+
+        <a href="contact.html" class="btn" data-lang="zh">添加QQ</a>
+        <a href="contact.html" class="btn" data-lang="en">Add QQ</a>
+        <a href="contact.html" class="btn" data-lang="jp">QQを追加</a>
+    </div>
+</section>
+
+<!-- 底部 -->
+<footer>
+    <p data-lang="zh">浩飞工作室 © 2025 版权所有</p>
+    <p data-lang="en">Haofei Studio © 2025 All Rights Reserved</p>
+    <p data-lang="jp">浩飞スタジオ © 2025 全著作権所有</p>
+    <p data-lang="zh">纯手工代练 安全高效 玩家首选</p>
+    <p data-lang="en">Manual Boost Safe & Fast Best Choice</p>
+    <p data-lang="jp">手動ブースト 安全・迅速 おすすめ</p>
+</footer>
+
+<script>
+    // 语言切换
+    const langSwitch = document.getElementById('langSwitch');
+    const allLang = document.querySelectorAll('[data-lang]');
+
+    function setLang(lang) {
+        allLang.forEach(el => {
+            el.classList.remove('active');
+            if(el.getAttribute('data-lang') === lang){
+                el.classList.add('active');
+            }
+        });
+        document.documentElement.lang = lang;
+        localStorage.setItem('lang', lang);
+    }
+
+    langSwitch.addEventListener('change', ()=>{
+        setLang(langSwitch.value);
+    });
+
+    // 默认中文
+    setLang('zh');
+    langSwitch.value = 'zh';
+
+    // 支付弹窗
+    function openPay(){
+        document.getElementById('payModal').style.display = 'flex';
+    }
+    function closePay(){
+        document.getElementById('payModal').style.display = 'none';
+    }
+    window.onclick = function(e){
+        if(e.target === document.getElementById('payModal')) closePay();
+    }
+</script>
+
+</body>
+</html>
